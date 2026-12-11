@@ -1,0 +1,17 @@
+{
+  "provider": "knowfeed-app",
+  "contract": "knowfeed-supply-prematch",
+  "major_version": 1,
+  "path": "/api/internal/v1/supply/prematch",
+  "relation": "supply-demand",
+  "schemas": {
+    "prematch-request.schema.json": {
+      "path": "contracts/supply-prematch/v1/prematch-request.schema.json",
+      "sha256": "f2b951f1569ee3c604c8498b6052539f64b9644501df2637d4814fa97be71c8f"
+    },
+    "prematch-response.schema.json": {
+      "path": "contracts/supply-prematch/v1/prematch-response.schema.json",
+      "sha256": "766ebf8ca54708b07c282239f96812a7a613bfd7774dcd441047caf7c8b9c1ca"
+    }
+  }
+}

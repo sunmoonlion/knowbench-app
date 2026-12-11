@@ -1,0 +1,15 @@
+{
+  "provider": "knowlab-app",
+  "contract": "knowbot-incubation",
+  "major_version": 1,
+  "schemas": {
+    "incubation-request.schema.json": {
+      "path": "contracts/knowbot-incubation/v1/incubation-request.schema.json",
+      "sha256": "0c1bfa418298419ca7f29efae6c742a3c287e85cf320fc5f949491af10200c28"
+    },
+    "incubation-result.schema.json": {
+      "path": "contracts/knowbot-incubation/v1/incubation-result.schema.json",
+      "sha256": "4626d7ce21bf5ca8759230f15692c793fb0a3c9e3240b887983ac1f88c1947e5"
+    }
+  }
+}

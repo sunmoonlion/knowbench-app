@@ -1,0 +1,7 @@
+{
+  "provider": "knowlab-app",
+  "contract": "author-method",
+  "major_version": 3,
+  "schema": "contracts/author-method/v3/definition.schema.json",
+  "sha256": "cc7b52ff7badfe90a40a8e59bea3c671560615b8bec07f3002930fd2d924636f"
+}

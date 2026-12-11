@@ -1,0 +1,7 @@
+{
+  "provider": "knowmart-app",
+  "contract": "knowbot-manifest",
+  "major_version": 2,
+  "schema": "contracts/knowbot/v2/knowbot-manifest.schema.json",
+  "sha256": "dc8fb4486e2ba007862202ef748a0b7e2daf8a51c0058c714d1d16f242e3adc0"
+}
