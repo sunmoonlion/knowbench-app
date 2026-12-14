@@ -5,11 +5,11 @@
   "schemas": {
     "incubation-request.schema.json": {
       "path": "contracts/knowbot-incubation/v1/incubation-request.schema.json",
-      "sha256": "0c1bfa418298419ca7f29efae6c742a3c287e85cf320fc5f949491af10200c28"
+      "sha256": "4aef1a25b58e8619c180c30beb3a840b304a30687e3bd125c504da826a0b2fc2"
     },
     "incubation-result.schema.json": {
       "path": "contracts/knowbot-incubation/v1/incubation-result.schema.json",
-      "sha256": "4626d7ce21bf5ca8759230f15692c793fb0a3c9e3240b887983ac1f88c1947e5"
+      "sha256": "d52c6c6f611fee026a0e9b63ee8a18de2e0bb18d1cd37c104a80be5e4b0e9884"
     }
   }
 }
