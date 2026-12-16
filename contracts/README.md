@@ -48,6 +48,12 @@ platform review fails. The workbench stops every running case task (the step on
 the author's computer is interrupted), hands back the grants those tasks pinned,
 records the run as `cancelled`, and answers the same on a repeat call.
 
+KnowLab uses `GET` and `POST …/test-runs/{run_id}/permissions/{interaction_id}`
+for an author's Codex choice. GET returns the current options or the recorded
+decision. POST checks the author, case, state version and digest before saving
+the receipt and queuing a single native reply. Generic `/answers` accepts
+ordinary questions and data only. Operators see waiting progress.
+
 ## Knowbot incubation (knowlab)
 
 `knowlab-incubation-lock.json` pins the `knowbot-incubation/v1` contract that
