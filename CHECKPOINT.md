@@ -277,8 +277,7 @@ backend e4d9aba72b4d16d320d3a0654c23cae0cba76894；web
 前端识别动态入口，找不到专家可通用模型/结束/申请孵化。
 验证：读工具/准入 25 passed；后端相关回归 83 passed；前端 385 passed/2 skipped，
 typecheck/lint/build 通过，后端 ruff/pyright 通过。没有新迁移。
-下一批若启用商城动态专家，须正式作者已接受、交付并能查到的版本，以及发布侧配置
-KNOWBOT_DYNAMIC_MARKET_OWNERS；不把候选 20 方法夹具导入生产，不改当前 qwen 候选。
+D04 已撤销按旧市场清单直派的开关和入口。正式方法按本人选定的用途与确切版本受理。
 
 ## 2026-11-03 WP-1 精度修复与工程参考题
 
