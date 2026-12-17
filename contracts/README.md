@@ -13,18 +13,12 @@ check out the Knowledge provider artifact, set
 Updating this lock without provider and consumer tests is not a valid contract
 upgrade. Generated or copied schemas must not become a second source of truth.
 
-## Knowbot manifest (knowmart)
+## 作者试跑清单
 
-`knowmart-knowbot-manifest-v2-lock.json` pins the outer knowbot manifest
-`knowbot-manifest/v2` that the workbench summons from knowmart (SDD 0027 P4,
-SDD 0043; service identity `knowmart:summon`). The source of truth is
-`knowmart-app/contracts/knowbot/v2/`. The backend test
-`tests/test_knowbot_contract_lock.py` checks the lock against a sibling
-`knowmart-app` checkout (or `KNOWMART_KNOWBOT_MANIFEST_SCHEMA_PATH`) and
-validates the workbench's sample manifest against the provider schema. The
-inner `pack` is the workbench's own expert-pack shape and is validated by the
-backend (`app/domain/workbench/knowbots.py`). Only v2 is accepted (decisions ⑰,
-2026-10-28: no compatibility with v1).
+工坊提交试跑时，工作台按 `knowbot-manifest/v3` 解析外层清单，再校验运行目录。
+`tests/test_dynamic_method_catalog.py` 核对提供方 schema、v3 消费锁和拒绝用例。
+固定清单 v2 已退出，`tests/test_workbench_knowbots.py` 和
+`tests/test_fixed_expert_retirement_db.py` 检查旧请求不会启动试跑。
 
 ## Data request (knowbase)
 
@@ -132,7 +126,7 @@ version. knowbase keys preferences by user × this consumer × description.
 
 `dynamic-methods/v1/catalog.schema.json` 由后端 `domain/workbench/method_catalog.py` 生成，模型是运行目录的真源；在后端 `app` 执行 `python -m app.domain.workbench.method_catalog`，再更新 schema SHA 与 knowlab 消费锁。`tests/test_dynamic_method_catalog.py` 验证文件生成、语义约束和旧固定入口的拒绝行为。`knowmart-knowbot-manifest-v3-lock.json` 锁外层 v3。
 
-目录只存作者冻结的方法，不能存任务 workflow；实例和成果版本的绑定由后续计划模块承担。当前 `catalog_from_manifest` 只做校验，`pack_from_manifest` 明确拒绝 v3；固定 v2 不变。孵化 v1 消费锁同步新增可选工作稿字段及 planning/selection 建议路径，工作稿原样传递，规划建议仍须由作者接受。
+目录只存作者冻结的方法，不能存任务 workflow；实例和成果版本的绑定由后续计划模块承担。作者试跑只接受通过目录校验的 v3 清单。孵化 v1 消费锁同步新增可选工作稿字段及 planning/selection 建议路径，工作稿原样传递，规划建议仍须由作者接受。
 
 WP-10 方法引用（开发契约，未发布）：新增 `dynamic-methods/v2/catalog.schema.json`；v1 schema 字节不变。v2 的 `method_sources` 含精确方法引用与作者定义证据，`knowlab-author-method-lock.json` 钉定义真源。运行方校验摘要、绑定、版本与选择界限，不维护另一份作者编辑模型或编译器。任务计划保留冻结来源，执行入口仍拒绝 v3。
 
@@ -142,11 +136,10 @@ WP-10 方法引用（开发契约，未发布）：新增 `dynamic-methods/v2/ca
 
 ## 各版在用情况与退役条件（SDD 0052 第三节，2026-11-06 第一次整理）
 
-只读整理，没有删任何一版。**退役条件**统一两句：① 本仓代码不再读写这一版；② 线上没有还钉着这一版的进行中数据（委托、测试、确认快照）。**退役顺序**：使用方先删锁和读写代码并发版，提供方最后删 schema 与入口。提供方出新版时，在同一笔提交里把旧版这一行的退役条件写上。
+**退役条件**统一两句：① 本仓代码不再读写这一版；② 线上没有还钉着这一版的进行中数据（委托、测试、确认快照）。**退役顺序**：使用方先删锁和读写代码并发版，提供方最后删 schema 与入口。提供方出新版时，在同一笔提交里把旧版这一行的退役条件写上。
 
 | 契约与版本 | 提供方 | 本仓谁在用 | 现在谁还会出这一版 | 退役条件（第 ② 句查哪里） | 状态 |
 | --- | --- | --- | --- | --- | --- |
-| `knowbot-manifest/v2` | knowmart | `domain/workbench/knowbots.py` `pack_from_manifest` | 固定专家（财务分析与预测等） | 所有者定固定专家全部改成别的清单形态之前不退；查 `workbench_tasks.pack_snapshot` 不带 `runtime_contract` 的进行中委托 | 在用（固定专家保留，11-03） |
 | `knowbot-manifest/v3` | knowmart | `knowbots.py` `catalog_from_manifest` | 动态专家 | 现行版 | 在用 |
 | `dynamic-methods/v1` | 本仓（knowlab 持锁） | `domain/workbench/method_catalog.py` | 工作稿只有规划说明、没引方法库也没写能力声明 | 新的动态专家一律要求写能力声明（v3）之后；查 `pack_snapshot->>'runtime_contract' = 'knowbench/dynamic-methods/v1'` 的进行中委托与 knowmart 在售版本 | 在用，**可退候选**（要所有者定是否强制 v3） |
 | `dynamic-methods/v2` | 本仓 | 同上 | 工作稿引了方法库的方法、没写能力声明 | 同上，`…/v2` | 在用，**可退候选**（同上） |
@@ -154,7 +147,7 @@ WP-10 方法引用（开发契约，未发布）：新增 `dynamic-methods/v2/ca
 | `author-method/v1`（`method-definition/v1`） | knowlab | `domain/workbench/method_catalog.py` 读冻结的方法来源 | 方法库里没有可选输入的方法 | 冻结在已发布专家里的引用都换成新版之后；查 knowmart 在售版本的 `method_sources` | 在用 |
 | `author-method/v2`（`method-definition/v2`） | knowlab | 同上 | 方法库里有可选输入的方法 | 同上 | 在用 |
 | `author-method/v3`（`method-definition/v3`） | knowlab | 同上 | 原子方法 | 现行版 | 在用 |
-| `knowbot-test-run/v1` | knowlab | `application/workbench/test_runs.py` | 固定专家与 dynamic-methods v1、v2 的测试 | 固定专家测试取值也按回执走（SDD 0050 第三节 #6）、且 v1/v2 动态专家退役之后；查 `workbench_test_runs` 里 `request->>'contract'` 为 v1 的进行中测试 | 在用 |
+| `knowbot-test-run/v1` | knowlab | `application/workbench/test_runs.py` | dynamic-methods v1、v2 的测试 | v1/v2 动态专家退役之后，查 `workbench_test_runs` 里 `request->>'contract'` 为 v1 的进行中测试 | 在用 |
 | `knowbot-test-run/v2` | knowlab | 同上 | dynamic-methods v3 的测试 | 现行版 | 在用 |
 | `knowbot-incubation/v1`、`formal-handoff/v2`、`knowbot-test-execution/v1` | knowlab | 孵化运行方、测试执行 | 现行 | 现行版 | 在用 |
 | `expert-directory/v2` | knowmart | `domain/workbench/expert_match.py` | 现行 | 现行版；锁测试含逐字段比对 | 在用 |
