@@ -5,7 +5,7 @@
   "schemas": {
     "incubation-request.schema.json": {
       "path": "contracts/knowbot-incubation/v1/incubation-request.schema.json",
-      "sha256": "ee7fa0ff94eabc16313f6622bfe30765569b1170405898819bde50a56df3bc29"
+      "sha256": "05667be0b98a761afc939c258ad5666c65555217248d36847ef84a372f9e060d"
     },
     "incubation-result.schema.json": {
       "path": "contracts/knowbot-incubation/v1/incubation-result.schema.json",
