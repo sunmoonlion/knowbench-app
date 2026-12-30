@@ -1,25 +1,11 @@
-# Knowbench Architecture v2 镜像构建与发布
+# knowbench 三组件构建入口
 
-状态：生效中
-最后更新：2026-08-09
+按照 [构建配方](../sunmoonun/infrastructure/build/build.yaml) 从各子仓的固定提交取源码。下表路径相对于子仓根目录。
 
-Knowbench 只构建三个源码镜像：
+| 子仓 | 构建上下文 | Dockerfile 相对上下文路径 | 阶段 |
+| --- | --- | --- | --- |
+| knowbench-backend | app | Dockerfile | runtime |
+| knowbench-web-frontend | . | mybuild/Dockerfile | run-minimal |
+| knowbench-admin-frontend | . | mybuild/Dockerfile | run-minimal |
 
-| 镜像 | 来源 | 运行方式 |
-| --- | --- | --- |
-| `knowbench-backend` | `knowbench-backend/` | 同一镜像分别启动 API、Worker、Scheduler、Migration |
-| `knowbench-admin-frontend` | `knowbench-admin-frontend/` | Next.js standalone，管理端表面 |
-| `knowbench-web-frontend` | `knowbench-web-frontend/` | Next.js standalone，用户端表面 |
-
-旧 `research-web-backend`、独立 `celeryworker-*` 与 `nodebullworker-*` 不属于活动拓扑，禁止继续构建。
-
-## 发布规则
-
-1. 每个子仓先通过自身 lint、typecheck、test、build 或 Backend 质量门禁；
-2. 候选镜像使用不可变候选 tag，推送到 `harbor.sunmoonai.com:30443/app-images`；
-3. 记录 Registry 返回的 manifest digest；
-4. 将三个 digest 写入 K8s 仓库 Knowbench `release-inputs.json`；
-5. 使用 `tpl-app/k8s-deployment` 生成、计划、部署并执行完整门禁；
-6. 只有 R7 通过后才能把同一 digest 晋级为正式 `2.0.0`，不得重新构建后再打正式 tag。
-
-Kubernetes 清单必须引用 `repository@sha256:...`，不能把可移动 tag 当作发布锁。具体构建参数以三个子仓的 `mybuild/` 为准；当前发布入口见 K8s 仓库 `docs/project-guide/overall-architecture.md`，本批修复的迁移与回滚前置见 `sunmoonai/docs/legacy-backlog/deployment-checklist.md`。旧改名方案按同目录 `verification-index.md` 的固定 Git 版本查询，不作为当前发布指令。
+API、Worker、Scheduler 和 Migration 共用后端镜像。部署只引用固定摘要。构建参数、源版本与镜像锁由平台统一管理，参见 [构建说明](../sunmoonun/infrastructure/build/README.md)。

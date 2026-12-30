@@ -24,8 +24,7 @@ Backend 引入。
 
 API、Celery Worker、Scheduler 与 Migration 是同一个 `knowbench-backend` 镜像的不同运行
 角色，不是独立源码项目。父仓不得恢复 `celeryworker-*`、`nodebullworker-*`、旧
-`k8s-scaffold/` 或四组件 `init.sh`；正式部署的唯一模板来源是
-`tpl-app/k8s-deployment`。
+`k8s-scaffold/` 或四组件 `init.sh`；部署声明由 sunmoonun 统一维护。
 
 ## 已完成的迁移边界
 
@@ -54,5 +53,4 @@ GitHub `origin` 是规范远端，Gitee `gitee` 是镜像远端；两者的 `arc
 `knowbench-admin-backend`。旧 Research 仓库不配置为本地发布 remote；历史追溯使用 tag 和
 Git 历史。
 
-开发环境晋级生产的配置分层与检查表见
-[dev-to-prod-deploy](dev-to-prod-deploy/README.md)。
+构建入口见 [平台构建配方](../sunmoonun/infrastructure/build/build.yaml)，部署声明见 [GitOps](../sunmoonun/gitops/)。
