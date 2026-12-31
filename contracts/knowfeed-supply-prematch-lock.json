@@ -7,7 +7,7 @@
   "schemas": {
     "prematch-request.schema.json": {
       "path": "contracts/supply-prematch/v1/prematch-request.schema.json",
-      "sha256": "f2b951f1569ee3c604c8498b6052539f64b9644501df2637d4814fa97be71c8f"
+      "sha256": "53aa0830b802f78e7804463189e74c41adbef35254080bab829f03bca148a9ad"
     },
     "prematch-response.schema.json": {
       "path": "contracts/supply-prematch/v1/prematch-response.schema.json",
