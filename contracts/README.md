@@ -3,15 +3,7 @@
 > 2026-11-14 目标分类说明：[方法主稿](../../sunmoonun/docs/总纲/专家方法孵化与递归编排方案.md)现采用工具方法、专家方法、专家团方法三类。工具不调用其它方法；专家组合工具及零种/一种专家、不含专家团；专家团调用两种或以上专家，或已有专家团。按方法身份和冻结允许依赖分类，三类共用契约与调用账，专家和专家团共用编排。下表是既有协议及消费记录，旧“原子方法”不等同于已实现新工具分类；本轮未修改 Schema、消费锁或代码。
 
 
-Research App does not own the Knowledge Retrieval/Citation schemas. The only
-editable source of truth is `knowbase-app/contracts/retrieval/`.
-
-`knowbase-retrieval-provider-lock.json` pins the compatible major and SHA-256
-of every provider schema consumed by Research. Contract CI must download or
-check out the Knowledge provider artifact, set
-`KNOWBASE_RETRIEVAL_CONTRACT_DIR`, and run the Research consumer tests.
-Updating this lock without provider and consumer tests is not a valid contract
-upgrade. Generated or copied schemas must not become a second source of truth.
+检索原文证据使用 KnowBase 导出的 `search_evidence` 绑定。执行时仅可使用本次已获准的资料版本，工具参数与返回约束由 `knowbase-backend/app/scripts/export_query_bindings.py` 生成。
 
 ## 作者试跑清单
 
