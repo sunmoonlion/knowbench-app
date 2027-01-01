@@ -5,6 +5,10 @@
 
 检索原文证据使用 KnowBase 导出的 `search_evidence` 绑定。执行时仅可使用本次已获准的资料版本，工具参数与返回约束由 `knowbase-backend/app/scripts/export_query_bindings.py` 生成。
 
+## 待确认资料
+
+工作台按本人任务和当前清单请求 KnowBase 的 `upload_refs`，按原条目位置分配到页面的 `upload_ref`。空值不展示上传和重新查找入口。更新短期引用不改变清单摘要和当前编辑。仅将来源应用和该引用带到上传页。返回时按原任务查本人可见的位置，重新查找由本人发起，不触发确认或执行。清单字段和回跳约束见 [KnowBase 提供方契约](../../knowbase-app/contracts/README.md)。
+
 ## 作者试跑清单
 
 工坊提交试跑时，工作台按 `knowbot-manifest/v3` 解析外层清单，再校验运行目录。
