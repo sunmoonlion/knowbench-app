@@ -9,6 +9,12 @@
 
 工作台按本人任务和当前清单请求 KnowBase 的 `upload_refs`，按原条目位置分配到页面的 `upload_ref`。空值不展示上传和重新查找入口。更新短期引用不改变清单摘要和当前编辑。仅将来源应用和该引用带到上传页。返回时按原任务查本人可见的位置，重新查找由本人发起，不触发确认或执行。清单字段和回跳约束见 [KnowBase 提供方契约](../../knowbase-app/contracts/README.md)。
 
+## 从资料回原委托或原会话
+
+「我授出的」与「使用记录」带回授权号、资料号、版本及适用的方法调用号。工作台用本人身份请求 `GET /api/workbench/material-uses/{grant}/{material}/{version}`，方法读取只加一个 `method_call_id`。后端复核原委托绑定、会话或方法路径，再按可见范围定位。已结束的委托只读。链接不批准读取，也不发起执行。
+
+撤回单份资料时在原路径追加 `/withdraw`。撤回方法读取时，原审批卡和使用记录共用 `POST /api/workbench/knowbase-method-reads/{grant}/{call}/withdraw`。两者只提交操作号、修订和预览号，回包丢失按原目标查回核对操作号。KnowBase 核验和写入，字段见[提供方契约](../../knowbase-app/contracts/README.md)。`knowbase-user-data-lock.json` 固定 `user-data/v2` 摘要，`tests/test_reading_drafts.py` 和 `tests/test_material_uses_db.py` 分别核对消费锁与原工作。
+
 ## 作者试跑清单
 
 工坊提交试跑时，工作台按 `knowbot-manifest/v3` 解析外层清单，再校验运行目录。
