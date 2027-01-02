@@ -7,7 +7,11 @@
 
 ## 待确认资料
 
-工作台按本人任务和当前清单请求 KnowBase 的 `upload_refs`，按原条目位置分配到页面的 `upload_ref`。空值不展示上传和重新查找入口。更新短期引用不改变清单摘要和当前编辑。仅将来源应用和该引用带到上传页。返回时按原任务查本人可见的位置，重新查找由本人发起，不触发确认或执行。清单字段和回跳约束见 [KnowBase 提供方契约](../../knowbase-app/contracts/README.md)。
+工作台按本人任务和当前清单请求 KnowBase 的 `upload_refs`，按原条目位置分配到页面的 `upload_ref`。空值不展示上传和上传后的查找入口。更新短期引用不改变清单摘要和当前编辑。仅将来源应用和该引用带到上传页。返回时按原任务查本人可见的位置，重新查找由本人发起，不触发确认或执行。清单字段和回跳约束见 [KnowBase 提供方契约](../../knowbase-app/contracts/README.md)。
+
+当选版待核或缺少读法时，原委托和项目看板上的「重新核对清单」使用同一 `POST /api/workbench/tasks/{task}/data-requests/recheck`。新修订仍需本人确认。未取得有效回执只重读 `GET /api/workbench/tasks/{task}/data`。按原需求确认时同时传清单号和修订。授权回执须与本次任务、执行者、用途和清单修订一致。
+
+核验链接由当前清单号、修订和条目位置组成。本人从资料库返回时，`GET /api/workbench/verifications/{reference}/location` 同时核对本人委托、原授权引用、应用和对应清单项。单凭资料号或任务号不能定位。
 
 ## 从资料回原委托或原会话
 
